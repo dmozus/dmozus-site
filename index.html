@@ -288,6 +288,25 @@ a{color:#0b2a6f}a:hover{color:#c9423a}
 </div>
 </div>
 
+<sc-if value="{{ hasThreads }}" hint-placeholder-val="{{ true }}">
+<div id="threads" style="order:{{ oThreads }};flex:{{ fillFlex }};display:flex;flex-direction:column;background:#d6d0c4;border:2px solid;border-color:#f4f1ea #3d3a35 #3d3a35 #f4f1ea;box-shadow:2px 2px 0 #000,inset -1px -1px 0 #8a857c;padding:3px">
+<div style="display:flex;align-items:center;justify-content:space-between;padding:3px 3px 3px 6px;background:linear-gradient(90deg,#0b2a6f,#6d95c9);color:#fff;font:bold 13px Tahoma,sans-serif"><span>Latest Threads from @dmozus</span><span style="width:16px;height:14px;background:#d6d0c4;color:#000;font:bold 11px/13px Tahoma;text-align:center;border:1px solid;border-color:#fff #3d3a35 #3d3a35 #fff">×</span></div>
+<div style="flex:1;margin:4px;background:#fff;border:2px solid;border-color:#8a857c #fff #fff #8a857c;display:flex;flex-direction:column">
+<sc-for list="{{ threads }}" as="t" hint-placeholder-count="3">
+<a href="{{ t.url }}" target="_blank" rel="noopener" data-umami-event="Thread opened" style="display:flex;gap:12px;padding:10px 12px;border-bottom:1px dotted #b9b2a4;align-items:flex-start;color:#111;text-decoration:none">
+<img src="assets/dmozus-portrait.png" alt="" style="width:36px;height:36px;flex:none;object-fit:cover;border:1px solid #3d3a35;border-radius:50%">
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
+<div style="display:flex;justify-content:space-between;gap:8px;font:11px Tahoma;color:#5a564e"><b style="color:#0b2a6f">dmozus</b><span>{{ t.when }}</span></div>
+<div style="font:14px/1.45 Tahoma,sans-serif;color:#111;overflow-wrap:anywhere;text-wrap:pretty">{{ t.text }}</div>
+</div>
+</a>
+</sc-for>
+<div style="flex:1"></div>
+<div style="display:flex;justify-content:center;padding:10px"><a href="https://www.threads.com/@dmozus" target="_blank" rel="noopener" data-umami-event="Threads profile opened" style="padding:5px 18px;background:#d6d0c4;border:2px solid;border-color:#fff #3d3a35 #3d3a35 #fff;box-shadow:inset -1px -1px 0 #8a857c;font:12px Tahoma;color:#111;text-decoration:none">See more on Threads</a></div>
+</div>
+</div>
+</sc-if>
+
 </section>
 
 <div id="message" style="order:{{ oMsg }};flex:{{ msgFlex }};display:flex;flex-direction:column;background:#d6d0c4;border:2px solid;border-color:#f4f1ea #3d3a35 #3d3a35 #f4f1ea;box-shadow:2px 2px 0 #000,inset -1px -1px 0 #8a857c;padding:3px">
@@ -446,7 +465,7 @@ a{color:#0b2a6f}a:hover{color:#c9423a}
 </noscript>
 <script type="text/x-dc" data-dc-script data-props="{&quot;shopUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;tee/&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;spotifyUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://open.spotify.com/playlist/0foV08AXVTsGASPCGndC3l&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;contactEmail&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Messages&quot;},&quot;formEndpoint&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://formspree.io/f/xnpngydj&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Messages&quot;},&quot;showFish&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;onlineNow&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
 class Component extends DCLogic {
-  state = { track: 0, tracks: [], spReady: false, spPaused: true, pos: 0, dur: 0, page: 0, question: '', answer: 'ask me anything', answerVisible: true, asking: false, now: new Date(), startOpen: false, ads: [], updates: [], showAllUpdates: false, art: [], artShown: 9, narrow: typeof window !== 'undefined' && window.innerWidth < 760, cracked: false, fortune: '', lucky: '', lightbox: null, msgName: '', msgEmail: '', msgBody: '', sent: false, msgError: '' };
+  state = { track: 0, tracks: [], spReady: false, spPaused: true, pos: 0, dur: 0, page: 0, question: '', answer: 'ask me anything', answerVisible: true, asking: false, now: new Date(), startOpen: false, ads: [], updates: [], threads: [], showAllUpdates: false, art: [], artShown: 9, narrow: typeof window !== 'undefined' && window.innerWidth < 760, cracked: false, fortune: '', lucky: '', lightbox: null, msgName: '', msgEmail: '', msgBody: '', sent: false, msgError: '' };
   orbRef = React.createRef();
   spotRef = React.createRef();
   answers = ['It is certain', 'It is decidedly so', 'Without a doubt', 'Yes, definitely', 'You may rely on it', 'As I see it, yes', 'Most likely', 'Outlook good', 'Yes', 'Signs point to yes', 'Reply hazy, try again', 'Ask again later', 'Better not tell you now', 'Cannot predict now', 'Concentrate and ask again', "Don't count on it", 'My reply is no', 'My sources say no', 'Outlook not so good', 'Very doubtful', 'Absolutely', 'The stars say yes', 'Yes, but be patient', 'Go for it', 'It is written', 'All signs agree', 'A firm maybe', 'Flip a coin', 'Sleep on it', 'Ask your cat', 'Too soon to tell', 'Try again tomorrow', 'Not today', 'Not a chance', 'The glue says no', 'Hard no', 'Unlikely', 'Dream on', 'Only if you dare', 'You already know'];
@@ -614,7 +633,7 @@ class Component extends DCLogic {
     fetch(this.gbBase() + ':runQuery' + this.gbKey(), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'guestbook' }], where: { fieldFilter: { field: { fieldPath: 'approved' }, op: 'EQUAL', value: { booleanValue: true } } }, limit: 200 } }) })
       .then(r => r.json()).then(rows => {
         const list = (Array.isArray(rows) ? rows : []).filter(x => x.document).map(x => { const f = x.document.fields || {}; return { id: x.document.name, name: (f.name || {}).stringValue || 'anonymous', text: (f.text || {}).stringValue || '', at: (f.createdAt || {}).timestampValue || '', reply: (f.reply || {}).stringValue || '' }; });
-        list.sort((a, b) => a.at < b.at ? -1 : 1);
+        list.sort((a, b) => a.at < b.at ? 1 : -1);
         this.setState(st => ({ gb: list, gbLoaded: true, gbPending: (st.gbPending || []).filter(p => !list.some(m => m.name === p.name && m.text === p.text)) }), () => { try { localStorage.setItem('dmozus-gb-pending', JSON.stringify(this.state.gbPending)); } catch (e) {} });
       }).catch(() => this.setState({ gbLoaded: true }));
   }
@@ -640,6 +659,14 @@ class Component extends DCLogic {
       })
       .catch(() => say('could not send. try again.', true))
       .then(() => { this.gbBusy = false; });
+  }
+  threadWhen(at) {
+    const d = new Date(at), s = (Date.now() - d) / 1000;
+    if (isNaN(d)) return '';
+    if (s < 3600) return Math.max(1, Math.floor(s / 60)) + 'm';
+    if (s < 86400) return Math.floor(s / 3600) + 'h';
+    if (s < 7 * 86400) return Math.floor(s / 86400) + 'd';
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   }
   gbWhen(at) { const d = new Date(at); return isNaN(d) ? '' : '(' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ')'; }
   // five different numbers from 1 to 60, drawn with the browser's secure random source
@@ -729,6 +756,7 @@ class Component extends DCLogic {
     document.addEventListener('dragstart', this.noSave);
     this.loadArt();
     fetch('ads/list.json', { cache: 'no-store' }).then(r => r.json()).then(list => this.setState({ ads: list.map(a => ({ src: 'ads/' + a.file, thumb: 'ads/thumbs/' + a.file, title: a.title || a.file })) })).catch(() => {});
+    fetch('threads.json', { cache: 'no-store' }).then(r => r.json()).then(list => this.setState({ threads: list.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 3) })).catch(() => {});
     fetch('updates.json', { cache: 'no-store' }).then(r => r.json()).then(list => this.setState({ updates: list.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))) })).catch(() => {});
     this.onResize = () => { const n = window.innerWidth < 760; if (n !== this.state.narrow) this.setState({ narrow: n }); };
     window.addEventListener('resize', this.onResize);
@@ -824,6 +852,9 @@ class Component extends DCLogic {
       ask: this.ask,
       artPieces: this.state.art.slice(0, this.state.artShown).map(a => ({ ...a, alt: a.title + ', analog collage by dmozus', page: 'art/' + a.file.replace(/\.[^.]+$/, '') + '/', open: () => this.openArt(a) })),
       updates: (this.state.showAllUpdates ? this.state.updates : this.state.updates.slice(0, 4)).map(u => { const d = new Date(u.date + 'T12:00:00'); return { text: u.text, dateLabel: isNaN(d) ? u.date : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) }; }),
+      threads: (this.state.threads || []).map(t => ({ text: t.text, url: t.url, when: this.threadWhen(t.date) })),
+      hasThreads: !!(this.state.threads || []).length,
+      oThreads: this.state.narrow ? 5 : 2,
       hasMoreUpdates: this.state.updates.length > 4,
       updatesToggleLabel: this.state.showAllUpdates ? 'Show fewer' : 'See all updates',
       toggleUpdates: () => this.setState(s => ({ showAllUpdates: !s.showAllUpdates })),
@@ -841,7 +872,8 @@ class Component extends DCLogic {
       gbSend: () => this.gbSend(),
       gbReroll: () => { const n = this.gbNewName(); try { localStorage.setItem('dmozus-gb-name', n); } catch (e) {} this.setState({ gbName: n }); },
       // dmozus's own notes get the same red as her replies; visitors stay blue
-      gbMessages: (this.state.gb || []).map(m => ({ name: m.name, nameColor: m.name.toLowerCase() === 'dmozus' ? '#c9201a' : '#0a23c4', text: m.text, when: this.gbWhen(m.at), reply: m.reply, hasReply: !!m.reply, pending: false, opacity: 1 })).concat((this.state.gbPending || []).map(m => ({ name: m.name, nameColor: '#0a23c4', text: m.text, when: '', reply: '', hasReply: false, pending: true, opacity: 0.7 }))),
+      // newest note on top; your own just-sent notes sit above the rest until approved
+      gbMessages: (this.state.gbPending || []).slice().reverse().map(m => ({ name: m.name, nameColor: '#0a23c4', text: m.text, when: '', reply: '', hasReply: false, pending: true, opacity: 0.7 })).concat((this.state.gb || []).map(m => ({ name: m.name, nameColor: m.name.toLowerCase() === 'dmozus' ? '#c9201a' : '#0a23c4', text: m.text, when: this.gbWhen(m.at), reply: m.reply, hasReply: !!m.reply, pending: false, opacity: 1 }))),
       gbEmpty: !!this.state.gbLoaded && !(this.state.gb || []).length && !(this.state.gbPending || []).length,
       sent: this.state.sent, notSent: !this.state.sent,
       onMsgName: e => this.setState({ msgName: e.target.value }),
